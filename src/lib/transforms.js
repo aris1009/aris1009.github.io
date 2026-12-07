@@ -1,10 +1,14 @@
-import htmlmin from "html-minifier";
+import { minify } from "html-minifier";
 import { HTML_MINIFY_OPTIONS } from "./constants.js";
 
-export function htmlminTransform(content, outputPath) {
+// html-minifier v5 is ESM-only and its minify() returns a Promise, so this
+// transform must stay async. Returning the pending Promise (or forgetting the
+// await below) makes Eleventy write an empty file, because an unawaited
+// transform result serialises as "[object Promise]" / nothing at all.
+export async function htmlminTransform(content, outputPath) {
   if (outputPath && outputPath.endsWith(".html")) {
     try {
-      return htmlmin.minify(content, HTML_MINIFY_OPTIONS);
+      return await minify(content, HTML_MINIFY_OPTIONS);
     } catch (error) {
       console.warn(`HTML minification failed for ${outputPath}: ${error.message}`);
       return content; // Return unminified content if minification fails

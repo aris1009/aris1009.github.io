@@ -12,7 +12,7 @@ test.describe('Inline Code Styling', () => {
       document.documentElement.classList.remove('dark');
     });
 
-    const inlineCode = page.locator('article code').filter({ hasNotText: /\n/ }).first();
+    const inlineCode = page.locator('article :not(pre) > code').first();
 
     const bgColor = await inlineCode.evaluate((el) => {
       return window.getComputedStyle(el).backgroundColor;
@@ -28,7 +28,7 @@ test.describe('Inline Code Styling', () => {
       document.documentElement.classList.add('dark');
     });
 
-    const inlineCode = page.locator('article code').filter({ hasNotText: /\n/ }).first();
+    const inlineCode = page.locator('article :not(pre) > code').first();
 
     const bgColor = await inlineCode.evaluate((el) => {
       return window.getComputedStyle(el).backgroundColor;
@@ -43,7 +43,7 @@ test.describe('Inline Code Styling', () => {
       document.documentElement.classList.remove('dark');
     });
 
-    const inlineCode = page.locator('article code').filter({ hasNotText: /\n/ }).first();
+    const inlineCode = page.locator('article :not(pre) > code').first();
 
     const borderColor = await inlineCode.evaluate((el) => {
       return window.getComputedStyle(el).borderColor;
@@ -58,7 +58,7 @@ test.describe('Inline Code Styling', () => {
       document.documentElement.classList.add('dark');
     });
 
-    const inlineCode = page.locator('article code').filter({ hasNotText: /\n/ }).first();
+    const inlineCode = page.locator('article :not(pre) > code').first();
 
     const borderColor = await inlineCode.evaluate((el) => {
       return window.getComputedStyle(el).borderColor;
@@ -69,7 +69,7 @@ test.describe('Inline Code Styling', () => {
   });
 
   test('inline code should NOT have decorative backticks', async ({ page }) => {
-    const inlineCode = page.locator('article code').filter({ hasNotText: /\n/ }).first();
+    const inlineCode = page.locator('article :not(pre) > code').first();
 
     const pseudoContent = await inlineCode.evaluate((el) => {
       const before = window.getComputedStyle(el, '::before').content;
@@ -83,7 +83,7 @@ test.describe('Inline Code Styling', () => {
   });
 
   test('inline code should have normal font weight', async ({ page }) => {
-    const inlineCode = page.locator('article code').filter({ hasNotText: /\n/ }).first();
+    const inlineCode = page.locator('article :not(pre) > code').first();
 
     const fontWeight = await inlineCode.evaluate((el) => {
       return window.getComputedStyle(el).fontWeight;
@@ -94,7 +94,7 @@ test.describe('Inline Code Styling', () => {
   });
 
   test('inline code should have monospace font', async ({ page }) => {
-    const inlineCode = page.locator('article code').filter({ hasNotText: /\n/ }).first();
+    const inlineCode = page.locator('article :not(pre) > code').first();
 
     const fontFamily = await inlineCode.evaluate((el) => {
       return window.getComputedStyle(el).fontFamily;
@@ -105,7 +105,7 @@ test.describe('Inline Code Styling', () => {
   });
 
   test('inline code should have rounded corners', async ({ page }) => {
-    const inlineCode = page.locator('article code').filter({ hasNotText: /\n/ }).first();
+    const inlineCode = page.locator('article :not(pre) > code').first();
 
     const borderRadius = await inlineCode.evaluate((el) => {
       return window.getComputedStyle(el).borderRadius;
@@ -132,7 +132,7 @@ test.describe('Inline Code Styling', () => {
   });
 
   test('inline code text should be visible and readable', async ({ page }) => {
-    const inlineCode = page.locator('article code').filter({ hasNotText: /\n/ }).first();
+    const inlineCode = page.locator('article :not(pre) > code').first();
 
     // Should be visible
     await expect(inlineCode).toBeVisible();

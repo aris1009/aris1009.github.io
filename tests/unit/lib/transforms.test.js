@@ -16,32 +16,36 @@ describe('transforms', () => {
       </html>
     `;
 
-    it('should minify HTML content for .html files', () => {
-      const result = htmlminTransform(htmlContent, '/path/to/file.html');
-      
+    it('should minify HTML content for .html files', async () => {
+      const result = await htmlminTransform(htmlContent, '/path/to/file.html');
+
       expect(result).not.toContain('<!-- This is a comment -->');
       expect(result).not.toContain('\n      ');
       expect(result).toContain('<!doctype html>');
       expect(result).toContain('<title>Test</title>');
     });
 
-    it('should return content unchanged for non-HTML files', () => {
-      const result = htmlminTransform(htmlContent, '/path/to/file.css');
+    it('should return a Promise for .html files (v5 async contract)', () => {
+      expect(htmlminTransform(htmlContent, '/path/to/file.html')).toBeInstanceOf(Promise);
+    });
+
+    it('should return content unchanged for non-HTML files', async () => {
+      const result = await htmlminTransform(htmlContent, '/path/to/file.css');
       expect(result).toBe(htmlContent);
     });
 
-    it('should return content unchanged when outputPath is null', () => {
-      const result = htmlminTransform(htmlContent, null);
+    it('should return content unchanged when outputPath is null', async () => {
+      const result = await htmlminTransform(htmlContent, null);
       expect(result).toBe(htmlContent);
     });
 
-    it('should return content unchanged when outputPath is undefined', () => {
-      const result = htmlminTransform(htmlContent, undefined);
+    it('should return content unchanged when outputPath is undefined', async () => {
+      const result = await htmlminTransform(htmlContent, undefined);
       expect(result).toBe(htmlContent);
     });
 
-    it('should handle empty content', () => {
-      const result = htmlminTransform('', '/path/to/file.html');
+    it('should handle empty content', async () => {
+      const result = await htmlminTransform('', '/path/to/file.html');
       expect(result).toBe('');
     });
   });
