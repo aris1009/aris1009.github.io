@@ -71,7 +71,7 @@
     "postcss": "^8.5.35",
     "postcss-cli": "^12.0.0",
     "prismjs": "^1.30.0",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "rollup": "^4.70.1",
     "sharp": "^0.35.6",
     "stylelint": "^18.2.0",
