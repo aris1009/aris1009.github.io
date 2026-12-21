@@ -59,7 +59,7 @@
     "@tailwindcss/typography": "^0.5.20",
     "autoprefixer": "^10.7.1",
     "eleventy-plugin-reading-time": "^0.0.1",
-    "html-minifier": "^5.5.2",
+    "html-minifier": "^5.5.3",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
     "luxon": "^3.7.2",
