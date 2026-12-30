@@ -50,7 +50,7 @@
     "@fullhuman/postcss-purgecss": "^9.1.0",
     "@html-to/text-cli": "^0.6.1",
     "@playwright/test": "^1.66.1",
-    "@projectwallace/css-analyzer": "^10.1.0",
+    "@projectwallace/css-analyzer": "^10.2.1",
     "@quasibit/eleventy-plugin-sitemap": "^2.2.0",
     "@rollup/plugin-commonjs": "^29.1.2",
     "@rollup/plugin-node-resolve": "^16.1.0",
